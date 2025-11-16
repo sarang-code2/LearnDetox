@@ -20,8 +20,8 @@ const Login = ({ navigation }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   // Hardcoded credentials
-  const HARD_CODED_EMAIL = 'test@example.com';
-  const HARD_CODED_PASSWORD = '123456';
+  const HARD_CODED_EMAIL = '1';
+  const HARD_CODED_PASSWORD = '1';
 
   const onSubmit = async formData => {
     setIsLoading(true);
