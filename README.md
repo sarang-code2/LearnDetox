@@ -1,6 +1,6 @@
 # TestApplication — Detox Learning Playground
 
-A hands-on React Native app for learning [Detox](https://wix.github.io/Detox/) end-to-end testing. Every interactive element has a `testID` ready for test automation.
+A hands-on React Native app for learning [Detox](https://wix.github.io/Detox/) end-to-end testing. Every interactive element has a `testID` ready for test automation
 
 ## Quick Start
 
