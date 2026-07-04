@@ -1,102 +1,72 @@
-# React Native Starter App
+# TestApplication — Detox Learning Playground
 
-Welcome to the React Native Starter App! This project serves as a template for creating new React Native applications using React Native CLI. It includes essential features like React Navigation, Redux Toolkit, RTK Query, AsyncStorage for authentication persistence, and handling private and public routes.
+A hands-on React Native app for learning [Detox](https://wix.github.io/Detox/) end-to-end testing. Every interactive element has a `testID` ready for test automation.
 
-## Prerequisites
+## Quick Start
 
-Before you begin, ensure you have met the following requirements:
+```bash
+npm install
+npx pod-install        # iOS only
+npx react-native run-ios    # or run-android
+```
 
-- You have installed [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) (or [Yarn](https://yarnpkg.com/)).
-- You have installed [React Native CLI](https://reactnative.dev/docs/environment-setup).
-- You have set up the development environment for [iOS](https://reactnative.dev/docs/environment-setup#ios-development-environment) and/or [Android](https://reactnative.dev/docs/environment-setup#android-development-environment) as per the official React Native documentation.
+**Login:** `test@example.com` / `123456`
+
+## Teaching Modules
+
+| Screen | What it demonstrates |
+|--------|---------------------|
+| **FormControls** | 25+ controls: TextInput, Switch, Slider, Picker, DateTimePicker, Stepper, Star Rating, Segmented Control, OTP, Color Picker, Tags, Checkbox, Radio, Date Range, Time Slots, Recurrence |
+| **GesturesDemo** | Swipe-to-delete, Long Press, Double Tap, Pinch Zoom (ScrollView), Drag & Drop (PanResponder), Rotation (+45°/-45°) |
+| **ListsDemo** | FlatList (30 items, search/filter), 3-column Grid toggle, Carousel (horizontal FlatList), SectionList, Expandable/Accordion, Multi-select with checkmarks |
+| **AlertsDemo** | Alert.alert variants, ActionSheet, Animated Progress Bar, Countdown Timer (10s), Bottom Sheet (5 actions), Modal, Toast, ActivityIndicator |
+| **AnimationDemo** | Animated API: Fade In/Out, Slide Up/Down, Scale, Rotation |
+| **CalendarDemo** | Custom calendar grid, month navigation, event CRUD with AsyncStorage persistence, color-coded events, event count stats |
+| **MediaDemo** | Mock image picker, 3-column gallery with zoom controls, file browser with search, simulated upload progress bar |
+| **SignatureDemo** | Drawing canvas (react-native-svg), pen color (6 swatches), pen width (2/3/5/8px), undo, clear, save with timestamp |
+| **UserProfile** | Editable profile fields, notification toggles, language picker, Dark/Light/System theme selector, clear local data, account stats |
+
+## Features
+
+- **Offline-first** — all data stored in AsyncStorage (no backend needed)
+- **Session persistence** — auto-restores last session on app launch
+- **Credential-free registration** — Register saves to AsyncStorage, Login checks both hardcoded and registered users
+- **Full logout** — clears session, resets navigation stack
+- Every interactive element tagged with `testID`
 
 ## Project Structure
 
-Here is an overview of the project structure:
-
-```plaintext
-react-native-starter-app
-├── android/                # Native Android code
-├── ios/                    # Native iOS code
-├── src/                    # Source code for the React Native app
-│   ├── assets/             # Asset files (images, fonts, etc.)
-│   ├── components/         # Reusable components
-│   ├── navigation/         # Navigation configuration
-│   ├── screens/            # Screen components
-│   ├── store/              # Manage state using Redux Toolkit and API Service using RTK Query
-│   ├── utils/              # Styling files
-│   └── hooks               # Entry point of the application
-├── .gitignore              # Git ignore file
-├── App.js                  # Entry point for the React Native app
-├── app.json                # Configuration file for the app
-├── babel.config.js         # Babel configuration
-├── index.js                # Entry point for the React Native app
-├── metro.config.js         # Metro bundler configuration
-├── package.json            # NPM dependencies and scripts
-├── README.md               # Project documentation
-└── yarn.lock               # Yarn lock file
+```
+TestApplication
+├── App.jsx                  # Root: session check, navigation setup, 12 screens registered
+├── src/
+│   ├── screens/             # 9 teaching screens + Login + Register
+│   │   ├── index.js         # Barrel exports
+│   │   ├── Login/
+│   │   ├── Register/
+│   │   ├── Home/            # Dashboard hub with navigation cards
+│   │   ├── FormControls/
+│   │   ├── GesturesDemo/
+│   │   ├── ListsDemo/
+│   │   ├── AlertsDemo/
+│   │   ├── AnimationDemo/
+│   │   ├── CalendarDemo/
+│   │   ├── MediaDemo/
+│   │   ├── SignatureDemo/
+│   │   └── UserProfile/
+│   ├── components/          # Reusable components (Input, etc.)
+│   ├── assets/
+│   ├── hooks/
+│   └── store/
+├── ios/                     # Native iOS (scheme: TestApplication)
+└── android/                 # Native Android (app_name: TestApplication)
 ```
 
-## Installation
+## Tech Stack
 
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/apelmahmudDev/react-native-starter
-   ```
-
-2. Navigate to the project directory:
-
-   ```bash
-   cd react-native-starter
-   ```
-
-3. Install the dependencies:
-
-   If you are using npm:
-
-   ```bash
-   npm install
-   ```
-
-   If you are using Yarn:
-
-   ```bash
-   yarn install
-   ```
-
-## Running the App
-
-### iOS
-
-1. Navigate to the `ios` directory and install the CocoaPods dependencies:
-
-   ```bash
-   cd ios
-   pod install
-   cd ..
-   ```
-
-2. Run the app:
-
-   ```bash
-   npx react-native run-ios
-   ```
-
-### Android
-
-1. Start the Android emulator or connect your Android device.
-
-2. Run the app:
-
-   ```bash
-   npx react-native run-android
-   ```
-
-## Contributing
-
-Contributions are always welcome! Please follow the [contribution guidelines](CONTRIBUTING.md).
-
----
-
-Thank you for using the React Native Starter App! If you have any questions or need further assistance, feel free to open an issue on GitHub. Happy coding!
+- **React Native** 0.74.1
+- **React Navigation** (native-stack)
+- **AsyncStorage** (auth, session, calendar events)
+- **react-native-svg** (signature canvas)
+- **@react-native-community/slider**, **datetimepicker**, **picker**, **checkbox**
+- **react-native-gesture-handler**, **react-native-safe-area-context**, **react-native-screens**
