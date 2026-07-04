@@ -39,14 +39,8 @@ const Login = ({navigation}) => {
   const [secureText, setSecureText] = useState(true);
   const [loginError, setLoginError] = useState('');
 
-<<<<<<< HEAD
-  // Hardcoded credentials
-  const HARD_CODED_EMAIL = '1';
-  const HARD_CODED_PASSWORD = '1';
-=======
   const HARD_CODED_EMAIL = 'test@example.com';
   const HARD_CODED_PASSWORD = '123456';
->>>>>>> ca064e9 (changes)
 
   const sanitize = value => value.trim();
 
